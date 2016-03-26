@@ -14,14 +14,16 @@ runtime environment against pre-defined criteria.
 1. Output components include snapshot files in xml or text. Jsnapy will further analyse these files and display output in terminal and log all information in log files.  
 
 ### While installing Jsnapy, it creates Jsnapy folder at /etc and and /etc/logs
-1. /etc/jsnapy : It consists of 
-                 a) samples: directory consists of sample configs and test files in yaml.
+1. /etc/jsnapy : It consists of  
+
+                 a) samples: directory consists of sample configs and test files in yaml.  
                  b) snapshots: directory containing all snapshots
                  c) testfiles: directory containing all test cases and config files
                  d) jsnapy.cfg: JSNAPy configparser file containing file paths, modify this file to change file paths
-                 e) logging.yml: file describing loggging settings
-                                 modify this file if you want to change logging levels or output format
-1. /var/log/jsnapy : It consists of
+                 e) logging.yml: File describing loggging settings.
+                                 Modify this file if you want to change logging levels or output format
+1. /var/log/jsnapy : It consists of  
+
                  a) info.log : contain all info messages
                  b) errors.log : contain all error messages
                  c) critical.log : contain all critical messages
@@ -29,25 +31,31 @@ runtime environment against pre-defined criteria.
                  e) jsnapy.log : default file containing all log messages
 
 ### Supported test operators and their description:
-------------------------------------------------
-    For comparing current snapshot with pre-defined criteria:
+----------------------------------------------------  
+For comparing current snapshot with pre-defined criteria:  
+
      - Execute Tests Over Elements with Numeric or String Values
         1. all-same: Check if all content values for the specified element are the same. It can also be used to compare 
                      all content values against another specified element.
                - all-same: flap-count
                  checks if all values of node <flap-count> in given Xpath is same or not.
+
         2. is-equal: Check if the value (integer or string) of the specified element matches a given value.
                - is-equal: admin-status, down
-                 check if value of node <admin-status> in given Xpath is down or not. 
+                 check if value of node <admin-status> in given Xpath is down or not.  
+
         3. not-equal: Check if the value (integer or string) of the specified element does not match a given value.
                - not-equal: oper-status, down
-                 check that value of node <oper-status> should not be equal to down.
+                 check that value of node <oper-status> should not be equal to down.  
+
         4. exists:  verifies the existence of an XML element in the snapshot.
                - exists: no-active-alarm 
-                 checks if node </no-active-alarm> is present or not        
+                 checks if node </no-active-alarm> is present or not  
+     
         5. not-exists: verifies xml element should not be present in snapshot
                -not-exists: no-active-alarm 
-                checks </no-active-alarm > node should not be present in snapshot.
+                checks </no-active-alarm > node should not be present in snapshot.  
+
         6. contains: determines if an XML element string value contains the provided test-string value.
                - contains: //package-information/name[1], jbase
                checks if jbase is present in given node or not. 
@@ -55,13 +63,16 @@ runtime environment against pre-defined criteria.
      - Execute Tests Over Elements with Numeric Values
         1. is-gt: Check if the value of a specified element is greater than a given numeric value.
                 - is-gt: cpu-total, 2
-                  checks value of <cpu-total> should be greater than 2
+                  checks value of <cpu-total> should be greater than 2  
+
         2. is-lt: Check if the value of a specified element is lesser than a given numeric value.
                 - is-lt temperature, 55
-                  checks value of <temperature> is 55 or not.
+                  checks value of <temperature> is 55 or not.  
+
         3. in-range: Check if the value of a specified element is in the given numeric range.
                 - in-range memory-buffer-utilization, 20, 70 
-                  check if value of <memory-buffer-utilization> is in range of 20, 70
+                  check if value of <memory-buffer-utilization> is in range of 20, 70  
+
         4. not-range: Check if the value of a specified element is outside of a given numeric range.
                   - not-range: memory-heap-utilization, 5 , 40
                     checks if value of <memory-heap-utilization> is not in range of 5 to 40
@@ -70,26 +81,32 @@ runtime environment against pre-defined criteria.
         1.contains: determines if an XML element string value contains the provided test-string value.
                - contains: //package-information/name[1], jbase
                  checks if jbase is present in given node or not. 
+
         2. is-in: Check if the specified element string value is included in a given list of strings.
                - is-in: oper-status, down, up
-                 check if value of <oper-status> in is list (down, up)
+                 check if value of <oper-status> in is list (down, up)  
+
         3. not-in: Check if the specified element string value is NOT included in a given list of strings.
                - not-in :oper-status, down, up
-                 check if value of <oper-status> in not in list (down, up)
-        
-    _**Compare Elements or Element Values in Two Snapshots:**_
+                 check if value of <oper-status> in not in list (down, up)  
+
+For comparing values of Two Snapshots:  
+
     1. no-diff: Compare data elements present in both snapshots, and verify if their value is the same. 
                - no-diff: mastership-state 
-               checks that value of <mastership-state> in two snapshots is not different.
+               checks that value of <mastership-state> in two snapshots is not different.  
+
     2. list-not-less: Check if the item is present in the first snapshot but not present in the second snapshot.
            - list-not-less: interface-name
                  checks that if <interface-name> is present in first snapshot, then it should also present in 
                  second snapshot.
-                 If nothing is specified, then it will compare all nodes
+                 If nothing is specified, then it will compare all nodes  
+
     3. list-not-more: Check if the item is present in the second snapshot but not present in the first snapshot.
                -list-not-more address-family/address-family-name 
                 checks that if node is present in second snapshot then it should be present in first snapshot also.
-                If nothing is specified, then it will compare all nodes.
+                If nothing is specified, then it will compare all nodes.  
+
     4. delta: Compare the change in value of an element to a delta. 
           delta can be specified as:
               1. an absolute percentage
@@ -134,10 +151,10 @@ Jsnapy provides following functionalities for network state verification:
     {{id_0}} : for id 0
     {{id_1}} : for id 1
 
-### For example:
-Input consist of main config file and test files in yaml
-Config File Example:
---------------------- 
+### Example:
+Input consist of main config file and test files in yaml  
+
+Config File Example:  
     
     # for one device, can be given like this:
     hosts:
@@ -156,8 +173,7 @@ Config File Example:
     # can send mail by specifying mail
     mail: send_mail.yml   
   
-Test file Example:
---------------------
+Test file Example:  
 
     tests_include:
        - test_flap_count
@@ -246,9 +262,12 @@ for snapcheck in snapvalue:
     print "Final result: ", snapcheck.result
     print "Total passed: ", snapcheck.no_passed
     print "Total failed:", snapcheck.no_failed
-    pprint(dict(snapcheck.test_details))
+    pprint(dict(snapcheck.test_details))  
+```
 
-Sample Output:
+Sample Output:  
+
+```
 Tested on device
 Final result:  Failed
 Total passed:  1
