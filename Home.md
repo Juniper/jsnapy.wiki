@@ -1,4 +1,5 @@
 # Introduction
+![](https://github.com/Juniper/jsnapy/blob/master/docs/images/Jsnapy.png)
 JSNAPy,Junos Snapshot Administrator in Python captures and audit runtime environment of network 
 devices running Junos operating system (Junos OS). It automates network state verification by 
 capturing and validating status of a device. It is used to take pre-snapshots and then post-snapshots 
