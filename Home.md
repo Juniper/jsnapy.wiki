@@ -23,13 +23,20 @@ runtime environment against pre-defined criteria.
                  d) jsnapy.cfg: JSNAPy configparser file containing file paths, modify this file to change file paths
                  e) logging.yml: File describing loggging settings.
                                  Modify this file if you want to change logging levels or output format
-1. /var/log/jsnapy : It consists of  
+2. /var/log/jsnapy : It consists of  
 
                  a) info.log : contain all info messages
                  b) errors.log : contain all error messages
                  c) critical.log : contain all critical messages
                  d) debug.log : contain all debug level messages
                  e) jsnapy.log : default file containing all log messages
+
+#### Changing location of jsnapy.cfg and logging.yml `Added in v1.1`
+
+1. The default location for jsnapy.cfg and logging.yml is /etc/jsnapy. 
+2. User can change the default lookup location for jsnapy.cfg and logging.yml by setting JSNAPY_HOME environment variable.
+3. Alternatively, one can keep custom jsnapy.cfg and logging.yml at ~/.jsnapy also. 
+4. Lookup order followed is: `JSNAPY_HOME -> ~/.jsnapy -> /etc/jsnapy`
 
 ### Supported test operators and their description:
 ----------------------------------------------------  
@@ -116,4 +123,3 @@ For comparing values of Two Snapshots:
               4. a positive negative fixed value
                - delta: memory-heap-utilization, 15% 
                  Value of <memory-heap-utilization> should not differ by more than 15% between pre and post snapshots.
-
