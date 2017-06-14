@@ -38,6 +38,58 @@ runtime environment against pre-defined criteria.
 3. Alternatively, one can keep custom jsnapy.cfg and logging.yml at ~/.jsnapy also. 
 4. Lookup order followed is: `JSNAPY_HOME -> ~/.jsnapy -> /etc/jsnapy`
 
+### Windows and Python Virtual Environment Support `Added in v1.2`
+
+#### Window Support:
+While installing Jsnapy, it creates Jsnapy folder at ~/jsnapy and and ~/var/logs.
+
+1. ~/jsnapy is counterpart of /etc/jsnapy: It consists of
+                 
+                 a) samples: directory consists of sample configs and test files in yaml.  
+                 b) snapshots: directory containing all snapshots
+                 c) testfiles: directory containing all test cases and config files
+                 d) jsnapy.cfg: JSNAPy configparser file containing file paths, modify this file to change file paths
+                 e) logging.yml: File describing loggging settings.
+                                 Modify this file if you want to change logging levels or output format
+
+
+2. ~/var/logs is counterpart of /var/log: It consists of
+                 
+                 a) info.log : contain all info messages
+                 b) errors.log : contain all error messages
+                 c) critical.log : contain all critical messages
+                 d) debug.log : contain all debug level messages
+                 e) jsnapy.log : default file containing all log messages
+
+3. The default location for jsnapy.cfg and logging.yml is ~/jsnapy. The above rules to customize the config location are valid in windows also
+
+#### Python Virtualenv Support:
+
+While installing Jsnapy in a Python virtualenv, let's say env it creates Jsnapy folder at env/etc/jsnapy and env/var/logs.
+
+1. env/etc/jsnapy is counterpart of /etc/jsnapy: It consists of
+                 
+                 a) samples: directory consists of sample configs and test files in yaml.  
+                 b) snapshots: directory containing all snapshots
+                 c) testfiles: directory containing all test cases and config files
+                 d) jsnapy.cfg: JSNAPy configparser file containing file paths, modify this file to change file paths
+                 e) logging.yml: File describing loggging settings.
+                                 Modify this file if you want to change logging levels or output format
+
+
+2. env/var/logs is counterpart of /var/log: It consists of
+                 
+                 a) info.log : contain all info messages
+                 b) errors.log : contain all error messages
+                 c) critical.log : contain all critical messages
+                 d) debug.log : contain all debug level messages
+                 e) jsnapy.log : default file containing all log messages
+
+3. The default location for jsnapy.cfg and logging.yml is ~/jsnapy.
+4. The above [rules](https://github.com/Juniper/jsnapy/wiki/Home/_edit#changing-location-of-jsnapycfg-and-loggingyml-added-in-v11) to customize the config location are valid in virtualenv also.
+5. Although there is change in Lookup order: `JSNAPY_HOME -> ~/.jsnapy -> env/etc/jsnapy`
+ 
+
 ### Supported test operators and their description:
 ----------------------------------------------------  
 For comparing current snapshot with pre-defined criteria:  
