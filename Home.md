@@ -61,7 +61,9 @@ While installing Jsnapy, it creates Jsnapy folder at ~/jsnapy and and ~/var/logs
                  d) debug.log : contain all debug level messages
                  e) jsnapy.log : default file containing all log messages
 
-3. The default location for jsnapy.cfg and logging.yml is ~/jsnapy. The above rules to customize the config location are valid in windows also
+3. The default location for jsnapy.cfg and logging.yml is ~/jsnapy. 
+4. The above [rules](https://github.com/Juniper/jsnapy/wiki/Home/#changing-location-of-jsnapycfg-and-loggingyml-added-in-v11) to customize the config location are valid in windows also.
+5. Although there is change in Lookup order: `JSNAPY_HOME -> ~/.jsnapy -> env/etc/jsnapy`
 
 #### Python Virtualenv Support:
 
@@ -86,7 +88,7 @@ While installing Jsnapy in a Python virtualenv, let's say env it creates Jsnapy 
                  e) jsnapy.log : default file containing all log messages
 
 3. The default location for jsnapy.cfg and logging.yml is ~/jsnapy.
-4. The above [rules](https://github.com/Juniper/jsnapy/wiki/Home/_edit#changing-location-of-jsnapycfg-and-loggingyml-added-in-v11) to customize the config location are valid in virtualenv also.
+4. The above [rules](https://github.com/Juniper/jsnapy/wiki/Home/#changing-location-of-jsnapycfg-and-loggingyml-added-in-v11) to customize the config location are valid in virtualenv also.
 5. Although there is change in Lookup order: `JSNAPY_HOME -> ~/.jsnapy -> env/etc/jsnapy`
  
 
