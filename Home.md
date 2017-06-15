@@ -53,7 +53,7 @@ While installing Jsnapy, it creates Jsnapy folder at ~/jsnapy and and ~/var/logs
                                  Modify this file if you want to change logging levels or output format
 
 
-2. ~/var/logs is counterpart of /var/log: It consists of
+2. ~/var/logs/jsnapy is counterpart of /var/log/jsnapy: It consists of
                  
                  a) info.log : contain all info messages
                  b) errors.log : contain all error messages
@@ -79,7 +79,7 @@ While installing Jsnapy in a Python virtualenv, let's say env it creates Jsnapy 
                                  Modify this file if you want to change logging levels or output format
 
 
-2. env/var/logs is counterpart of /var/log: It consists of
+2. env/var/logs/jsnapy is counterpart of /var/log/jsnapy: It consists of
                  
                  a) info.log : contain all info messages
                  b) errors.log : contain all error messages
