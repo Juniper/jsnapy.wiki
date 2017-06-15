@@ -14,7 +14,7 @@ runtime environment against pre-defined criteria.
 1. Input components include all yaml files. It consists of main config files, test files, and other files in yaml like mail files.
 1. Output components include snapshot files in xml or text. Jsnapy will further analyse these files and display output in terminal and log all information in log files.  
 
-### While installing Jsnapy, it creates Jsnapy folder at /etc and and /etc/logs
+### While installing Jsnapy, it creates Jsnapy folder at /etc and and /var/log
 1. /etc/jsnapy : It consists of  
 
                  a) samples: directory consists of sample configs and test files in yaml.  
