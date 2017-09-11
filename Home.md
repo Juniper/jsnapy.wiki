@@ -122,6 +122,10 @@ For comparing current snapshot with pre-defined criteria:
                - contains: //package-information/name[1], jbase
                checks if jbase is present in given node or not. 
 
+        7. not-contains: determines if an XML element string value does not contain the provided test-string value.
+               - not-contains: //output, sync_alarm
+               checks if sync_alarm is present in given node or not.
+
      - Execute Tests Over Elements with Numeric Values
         1. is-gt: Check if the value of a specified element is greater than a given numeric value.
                 - is-gt: cpu-total, 2
@@ -140,9 +144,13 @@ For comparing current snapshot with pre-defined criteria:
                     checks if value of <memory-heap-utilization> is not in range of 5 to 40
   
      - Execute Tests Over Elements with String Values: 
-        1.contains: determines if an XML element string value contains the provided test-string value.
+        1. contains: determines if an XML element string value contains the provided test-string value.
                - contains: //package-information/name[1], jbase
-                 checks if jbase is present in given node or not. 
+                 checks if jbase is present in given node or not.
+ 
+        2. not-contains: determines if an XML element string value does not contain the provided test-string value.
+               - not-contains: //output, sync_alarm
+               checks if sync_alarm is present in given node or not.
 
         2. is-in: Check if the specified element string value is included in a given list of strings.
                - is-in: oper-status, down, up
