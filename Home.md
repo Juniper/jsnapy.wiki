@@ -152,11 +152,11 @@ For comparing current snapshot with pre-defined criteria:
                - not-contains: //output, sync_alarm
                checks if sync_alarm is present in given node or not.
 
-        2. is-in: Check if the specified element string value is included in a given list of strings.
+        3. is-in: Check if the specified element string value is included in a given list of strings.
                - is-in: oper-status, down, up
                  check if value of <oper-status> in is list (down, up)  
 
-        3. not-in: Check if the specified element string value is NOT included in a given list of strings.
+        4. not-in: Check if the specified element string value is NOT included in a given list of strings.
                - not-in :oper-status, down, up
                  check if value of <oper-status> in not in list (down, up)  
 
