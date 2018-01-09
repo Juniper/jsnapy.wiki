@@ -15,7 +15,20 @@ runtime environment against pre-defined criteria.
 1. Output components include snapshot files in xml or text. Jsnapy will further analyse these files and display output in terminal and log all information in log files.  
 
 ### While installing Jsnapy, it creates Jsnapy folder at /etc and and /var/log
-1. /etc/jsnapy : It consists of  
+
+1. /var/log/jsnapy : It consists of  
+
+                 a) info.log : contain all info messages
+                 b) errors.log : contain all error messages
+                 c) critical.log : contain all critical messages
+                 d) debug.log : contain all debug level messages
+                 e) jsnapy.log : default file containing all log messages
+
+
+
+2. /etc/jsnapy : It consists of  
+
+    For `version < 1.3`
 
                  a) samples: directory consists of sample configs and test files in yaml.  
                  b) snapshots: directory containing all snapshots
@@ -23,13 +36,13 @@ runtime environment against pre-defined criteria.
                  d) jsnapy.cfg: JSNAPy configparser file containing file paths, modify this file to change file paths
                  e) logging.yml: File describing loggging settings.
                                  Modify this file if you want to change logging levels or output format
-2. /var/log/jsnapy : It consists of  
 
-                 a) info.log : contain all info messages
-                 b) errors.log : contain all error messages
-                 c) critical.log : contain all critical messages
-                 d) debug.log : contain all debug level messages
-                 e) jsnapy.log : default file containing all log messages
+    For `version >= 1.3`
+
+                 a) jsnapy.cfg: JSNAPy configparser file containing file paths, modify this file to change file paths
+                 b) logging.yml: File describing loggging settings.
+                                 Modify this file if you want to change logging levels or output format
+
 
 #### Changing location of jsnapy.cfg and logging.yml `Added in v1.1`
 
