@@ -43,6 +43,9 @@ runtime environment against pre-defined criteria.
                  b) logging.yml: File describing loggging settings.
                                  Modify this file if you want to change logging levels or output format
 
+#### 3. Testfiles and Snapshots stored in ~/jsnapy folder. `Added in v1.3`
+     The testfiles and snapshots will now get stored in the home folder of the user. User will have to create the 
+     path to ~/jsnapy/snapshots and ~/jsnapy/testfiles if they do not exist.
 
 #### Changing location of jsnapy.cfg and logging.yml `Added in v1.1`
 
